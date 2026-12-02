@@ -4,11 +4,12 @@
 
   // La hoja: arranca inclinada, se endereza y cada fila viaja con el scroll.
   var hero=document.querySelector('.hero'),sheet=document.querySelector('.sheet'),rows=$$('.row'),me=document.querySelector('.me'),tick=0;
-  function move(){tick=0;var h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/h));
+  var wide,h;function size(){wide=rows.map(function(r){return r.scrollWidth});h=hero.offsetHeight;move()}
+  function move(){tick=0;var p=Math.min(1,Math.max(0,scrollY/h));
     sheet.style.transform='rotateX('+(22*(1-Math.min(1,p*2.2))).toFixed(2)+'deg)';
-    rows.forEach(function(r){var s=+r.dataset.speed,base=s<0?0:-(r.scrollWidth-innerWidth)*.5;r.style.transform='translate3d('+(base+s*p*420).toFixed(1)+'px,0,0)'});
+    rows.forEach(function(r,i){var s=+r.dataset.speed,base=s<0?0:-(wide[i]-innerWidth)*.5;r.style.transform='translate3d('+(base+s*p*420).toFixed(1)+'px,0,0)'});
     me.style.transform='translate3d(0,'+(p*70).toFixed(1)+'px,0)'}
-  if(!reduce){addEventListener('scroll',function(){if(!tick&&scrollY<hero.offsetHeight*1.2)tick=requestAnimationFrame(move)},{passive:true});addEventListener('resize',move);move()}
+  if(!reduce){addEventListener('scroll',function(){if(!tick&&scrollY<h*1.2)tick=requestAnimationFrame(move)},{passive:true});addEventListener('resize',size);addEventListener('load',size);size()}
 
   var peek=document.getElementById('peek'),rest=peek.innerHTML;
   sheet.addEventListener('pointerover',function(e){var f=e.target.closest('.frame');if(f)peek.textContent=f.dataset.name});
@@ -37,7 +38,7 @@
     var scored=tiles.map(function(t){var has=t.dataset.tags.split(' ');return {t:t,n:tags.filter(function(g){return has.indexOf(g)>-1}).length}});
     var hits=scored.filter(function(s){return !tags.length||s.n});
     scored.slice().sort(function(a,b){return b.n-a.n||a.t.dataset.order-b.t.dataset.order}).forEach(function(s){s.t.classList.toggle('off',tags.length>0&&!s.n);list.appendChild(s.t)});
-    if(animate&&!reduce&&list.animate)tiles.forEach(function(t,i){var l=t.getBoundingClientRect(),dx=first[i].left-l.left,dy=first[i].top-l.top;if(dx||dy)t.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'})});
+    if(animate&&!reduce&&list.animate)tiles.forEach(function(t,i){var l=t.getBoundingClientRect(),dx=first[i].left-l.left,dy=first[i].top-l.top;if(dx||dy)t.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:300,easing:'cubic-bezier(.77,0,.175,1)'})});
     var full=scored.filter(function(s){return tags.length&&s.n===tags.length}).length;
     if(!tags.length)out.textContent=en?'11 projects. Pick a technology to filter.':'11 proyectos. Elige una tecnología para filtrar.';
     else{var w=hits.length===1?(en?' project':' proyecto'):(en?' projects':' proyectos');

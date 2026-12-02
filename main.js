@@ -21,7 +21,7 @@
   var lb=document.getElementById('langbtn');if(lb)lb.onclick=function(){setLang(lang==='es'?'en':'es')};
 
   var tb=document.getElementById('themebtn'),meta=document.querySelector('meta[name="theme-color"]'),system=matchMedia('(prefers-color-scheme:dark)');
-  function paint(t){root.setAttribute('data-theme',t);if(tb)tb.setAttribute('aria-pressed',String(t==='dark'));if(meta)meta.content=t==='dark'?'#080c1c':'#0a2590'}
+  function paint(t){root.setAttribute('data-theme',t);if(tb)tb.setAttribute('aria-pressed',String(t==='dark'));if(meta)meta.content=t==='dark'?'#101838':'#0a2590'}
   paint(root.getAttribute('data-theme')||(system.matches?'dark':'blue'));
   if(system.addEventListener)system.addEventListener('change',function(){if(!get('theme'))paint(system.matches?'dark':'blue')});
   if(tb)tb.addEventListener('click',function(e){
@@ -38,9 +38,6 @@
     nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);bg.focus()}})}
 
-  var narrow=matchMedia('(max-width:820px)');
-  function fold(){each('details.more',function(d){d.open=!narrow.matches})}
-  fold();if(narrow.addEventListener)narrow.addEventListener('change',fold);
 
   function copy(text,btn){var es=btn.querySelector('.es'),en=btn.querySelector('.en'),a=[es.textContent,en.textContent];
     function done(x,y){es.textContent=x;en.textContent=y;setTimeout(function(){es.textContent=a[0];en.textContent=a[1]},1600)}
@@ -53,8 +50,11 @@
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     root.classList.add('js');
-    each('.head>*,.step,.shot,.tiles li,.bio p,.facts li,.contact>*,.foot .name,.card,.path,.tl li,.case .txt,.case .gallery,.fw .txt',function(el){
-      var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.classList.add('rv');el.style.setProperty('--d',Math.min(i,5)*70+'ms');io.observe(el)});
+    // Lo que ya está a la vista al cargar no se esconde: solo entra lo que llega con el scroll.
+    function reveal(q,cls){each(q,function(el){if(el.getBoundingClientRect().top<innerHeight)return;
+      var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.classList.add(cls);if(cls==='rv')el.style.setProperty('--d',Math.min(i,3)*60+'ms');io.observe(el)})}
+    reveal('.head>*,.band>h2,.copytxt h3,.copytxt p,.career li,.flow li,.duo>*,.wall li,.case h2,.fw h2,.about h2,.foot .name,.contact>img','rv');
+    reveal('.pshot,.shot,.gallery .browser,.phone','wipe');
     each('.code',function(c){each('.code .l',function(l,i){l.style.transitionDelay=i*45+'ms'});io.observe(c)});
   }else root.classList.remove('js');
 })();
