@@ -2,7 +2,7 @@
 <html lang="es" data-lang="es" data-t-es="Perfil académico — José Braulio Flores Martínez" data-t-en="Academic profile — José Braulio Flores Martínez">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,l=localStorage.getItem('lang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es');d.setAttribute('data-lang',l);d.lang=l}catch(e){}</script>
+<script>try{var d=document.documentElement,l=localStorage.getItem('lang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es');var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'blue');d.setAttribute('data-theme',t);d.setAttribute('data-lang',l);d.lang=l}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Perfil académico — José Braulio Flores Martínez</title>
 <meta name="description" content="Docencia, software institucional e investigación.">
@@ -19,9 +19,9 @@
 <body>
 <a class="skip" href="#main"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 <header class="top"><div class="bar">
-<a class="brand" href="index.html">Braulio Flores</a>
+<a class="brand" href="index.html"><span>José Braulio</span> <span>Flores Martínez</span></a>
 <nav class="main" id="nav" aria-label="Principal" data-label-en="Main"><a href="portafolio/"><span class="es">Proyectos</span><span class="en">Projects</span></a><a href="perfil.html"><span class="es">Trayectoria</span><span class="en">Career</span></a><a href="servicios.html"><span class="es">Servicios</span><span class="en">Services</span></a><a href="academico.html" aria-current="page"><span class="es">Académico</span><span class="en">Academic</span></a><a class="hire" href="#contacto"><span class="es">Contratar</span><span class="en">Hire me</span></a></nav>
-<div class="tools"><button class="tbtn" id="langbtn" type="button">EN</button><button class="tbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
+<div class="tools"><button class="tbtn themebtn" id="themebtn" type="button" aria-pressed="false" aria-label="Tema oscuro"><span></span></button><button class="tbtn" id="langbtn" type="button">EN</button><button class="tbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
 </div></header>
 <div id="app" data-page="academico">
 <main id="main">

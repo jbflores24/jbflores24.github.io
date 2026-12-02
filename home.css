@@ -119,6 +119,18 @@
 .ways a{color:var(--ink);font-size:1.125rem;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere;max-width:100%}
 @media(max-width:900px){.home .contact{grid-template-columns:minmax(0,1fr)}.contact>img{justify-self:start;width:112px;height:112px}}
 .home .foot{background:var(--deep);padding:clamp(48px,8vw,96px) var(--edge) 28px;overflow:hidden}
-.foot .name{font-size:13.4vw;line-height:1.05;font-weight:600;letter-spacing:-.035em;white-space:nowrap;margin:0;color:var(--ink)}
+.foot .name{font-size:12.2vw;line-height:1;font-weight:600;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.foot .name span{display:block;white-space:nowrap}
 .home .foot p:last-child{margin:8px 0 0}
+/* tema oscuro: la sección clara de Docencia también se apaga */
+:root[data-theme="dark"] .home .docencia{background:#10183a;color:var(--ink)}
+:root[data-theme="dark"] .docencia .lnk,:root[data-theme="dark"] .docencia .btn.sec{color:var(--ink)}
+:root[data-theme="dark"] .docencia .btn.sec:hover{background:var(--ink);color:#080c1c}
+:root[data-theme="dark"] .docencia :focus-visible{outline-color:var(--ink)}
+:root[data-theme="dark"] .step h3{color:#7d87b5}
+:root[data-theme="dark"] .step.on h3{color:#fff}
+:root[data-theme="dark"] .screen{outline-color:#2a366b}
+:root[data-theme="dark"] .inline-shot{outline-color:#2a366b}
+@media(max-width:900px){:root[data-theme="dark"] .step h3{color:#fff}}
+:root[data-theme="dark"] .tiles li.off b,:root[data-theme="dark"] .tiles li.off .d{color:#8e97bd}
 @media(prefers-reduced-motion:reduce){.js .code .l{transform:none}.screen img{transition:none;transform:none}}

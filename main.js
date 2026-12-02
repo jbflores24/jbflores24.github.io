@@ -8,7 +8,7 @@
   function setLang(l){lang=l;root.setAttribute('data-lang',l);root.lang=l;set('lang',l);
     var en=l==='en',b=document.getElementById('langbtn');if(b)b.textContent=en?'ES':'EN';
     var t=root.getAttribute('data-t-'+l);if(t)document.title=t;
-    attr('langbtn',en?'ES: switch to Spanish':'EN: cambiar a inglés');attr('burger',en?'Menu':'Menú');
+    attr('themebtn',en?'Dark theme':'Tema oscuro');attr('langbtn',en?'ES: switch to Spanish':'EN: cambiar a inglés');attr('burger',en?'Menu':'Menú');
     each('[data-label-en]',function(e){if(!e.dataset.labelEs)e.dataset.labelEs=e.getAttribute('aria-label');e.setAttribute('aria-label',en?e.dataset.labelEn:e.dataset.labelEs)});
     each('img[data-alt-en]',function(i){if(!i.dataset.altEs)i.dataset.altEs=i.alt;i.alt=en?i.dataset.altEn:i.dataset.altEs});
     each('.thumbs button[data-en]',function(b){b.setAttribute('aria-label',en?b.dataset.en:b.dataset.es)});
@@ -19,6 +19,18 @@
   }
   setLang(lang);
   var lb=document.getElementById('langbtn');if(lb)lb.onclick=function(){setLang(lang==='es'?'en':'es')};
+
+  var tb=document.getElementById('themebtn'),meta=document.querySelector('meta[name="theme-color"]'),system=matchMedia('(prefers-color-scheme:dark)');
+  function paint(t){root.setAttribute('data-theme',t);if(tb)tb.setAttribute('aria-pressed',String(t==='dark'));if(meta)meta.content=t==='dark'?'#080c1c':'#0a2590'}
+  paint(root.getAttribute('data-theme')||(system.matches?'dark':'blue'));
+  if(system.addEventListener)system.addEventListener('change',function(){if(!get('theme'))paint(system.matches?'dark':'blue')});
+  if(tb)tb.addEventListener('click',function(e){
+    var t=root.getAttribute('data-theme')==='dark'?'blue':'dark';set('theme',t);
+    // El barrido circular nace en el botón; con teclado o movimiento reducido el cambio es inmediato.
+    if(!document.startViewTransition||!e.detail||matchMedia('(prefers-reduced-motion:reduce)').matches){paint(t);return}
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    document.startViewTransition(function(){paint(t)}).ready.then(function(){
+      root.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:520,easing:'cubic-bezier(.77,0,.175,1)',pseudoElement:'::view-transition-new(root)'})},function(){})});
 
   var bg=document.getElementById('burger'),nav=document.getElementById('nav');
   function menu(o){nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o))}
