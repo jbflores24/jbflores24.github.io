@@ -14,49 +14,39 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
 
 </head>
-<body>
+<body class="page">
 <a class="skip" href="#main"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 <header class="top"><div class="bar">
 <a class="brand" href="index.html"><span>José Braulio</span> <span>Flores Martínez</span></a>
 <nav class="main" id="nav" aria-label="Principal" data-label-en="Main"><a href="index.html"><span class="es">Inicio</span><span class="en">Home</span></a><a href="portafolio/"><span class="es">Proyectos</span><span class="en">Projects</span></a><a href="perfil.html"><span class="es">Trayectoria</span><span class="en">Career</span></a><a href="servicios.html"><span class="es">Servicios</span><span class="en">Services</span></a><a href="academico.html" aria-current="page"><span class="es">Académico</span><span class="en">Academic</span></a><a class="hire" href="#contacto"><span class="es">Contratar</span><span class="en">Hire me</span></a></nav>
 <div class="tools"><button class="tbtn themebtn" id="themebtn" type="button" aria-pressed="false" aria-label="Tema oscuro"><span></span></button><button class="tbtn" id="langbtn" type="button">EN</button><button class="tbtn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
 </div></header>
-<div id="app" data-page="academico">
 <main id="main">
-<section class="hero small"><div class="wrap">
-<h1><span class="es">Docencia, software institucional e investigación aplicada</span><span class="en">Teaching, institutional software and applied research</span></h1><p class="lead"><span class="es">Desde 2005 en el Instituto Tecnológico de Salina Cruz, TecNM.</span><span class="en">Since 2005 at the Instituto Tecnológico de Salina Cruz, TecNM.</span></p></div></section>
-
-<section><div class="wrap">
-<h2><span class="es">Líneas de trabajo</span><span class="en">Lines of work</span></h2>
-<div class="grid">
-<div class="card"><h3><span class="es">Docencia</span><span class="en">Teaching</span></h3><p><span class="es">Programación y desarrollo de sistemas desde 2005, con proyectos reales como material de clase.</span><span class="en">Programming and systems development since 2005, using real projects as course material.</span></p></div>
-<div class="card"><h3><span class="es">Software institucional</span><span class="en">Institutional software</span></h3><p><span class="es">Sistemas desarrollados para necesidades del propio instituto: gestión de grupos, credenciales, monitoreo e planeación didáctica y aula virtual con IA (<a href="portafolio/#docencia">Docencia</a>).</span><span class="en">Systems built for the institute's own needs: group management, credentials, monitoring and AI-assisted course planning and virtual classroom (<a href="portafolio/#docencia">Docencia</a>).</span></p></div>
-<div class="card"><h3><span class="es">Gestión y calidad</span><span class="en">Management and quality</span></h3><p><span class="es">Jefatura del Centro de Cómputo y auditoría ISO 9001.</span><span class="en">Head of the Computing Center and ISO 9001 auditing.</span></p></div>
-</div></div></section>
-
-<section class="alt"><div class="wrap two">
-<div><h2><span class="es">JB Framework: trabajo en preparación</span><span class="en">JB Framework: work in preparation</span></h2>
-<p><span class="es">Artículo en preparación sobre el diseño de JB Framework, un framework REST en PHP. El material para reproducir las demostraciones es público en el repositorio de pruebas.</span><span class="en">Article in preparation on the design of JB Framework, a PHP REST framework. The material to reproduce the demonstrations is public in the test repository.</span></p>
-<p><span class="es">DOI en trámite.</span><span class="en">DOI in progress.</span></p></div>
-<div><h2><span class="es">Material reproducible</span><span class="en">Reproducible material</span></h2>
-<p><a class="btn pri" href="https://github.com/jbflores24" rel="noopener">GitHub →</a></p>
-<p class="note"><span class="es">Ver jb-framework en GitHub.</span><span class="en">See jb-framework on GitHub.</span></p></div>
-</div></section>
+<section class="phero wide">
+<div><h1><span class="es">Docencia e investigación</span><span class="en">Teaching and research</span></h1>
+<p class="sub"><span class="es">Desde 2005 en el Instituto Tecnológico de Salina Cruz, TecNM: aula, software institucional e investigación aplicada.</span><span class="en">Since 2005 at Instituto Tecnológico de Salina Cruz, TecNM: classroom, institutional software and applied research.</span></p></div>
+<figure class="pshot hero"><img src="portafolio/img/docencia-aula-grupo.webp" width="1280" height="800" loading="lazy" alt="Grupo de estudiantes en el aula de Docencia, con datos de ejemplo" data-alt-en="A student group in the Docencia classroom, sample data"></figure>
+</section>
+<section class="band paper"><h2><span class="es">Líneas de trabajo</span><span class="en">Lines of work</span></h2>
+<div class="split"><div class="copytxt"><h3><span class="es">Docencia</span><span class="en">Teaching</span></h3><p><span class="es">Programación y desarrollo de sistemas desde 2005, con proyectos reales como material de clase.</span><span class="en">Programming and systems development since 2005, using real projects as course material.</span></p></div><figure class="pshot "><img src="portafolio/img/docencia-aula-calificar.webp" width="1280" height="800" loading="lazy" alt="Calificación de entregas con rúbrica" data-alt-en="Rubric grading of submissions"></figure></div>
+<div class="split flip"><div class="copytxt"><h3><span class="es">Software institucional</span><span class="en">Institutional software</span></h3><p><span class="es">Sistemas para necesidades del propio instituto: gestión de grupos, credenciales, monitoreo, planeación didáctica y aula virtual con IA.</span><span class="en">Systems for the institute’s own needs: group management, credentials, monitoring, course planning and an AI-assisted virtual classroom.</span></p><p><a class="lnk" href="portafolio/#docencia"><span class="es">Ver Docencia</span><span class="en">See Docencia</span></a></p></div><figure class="pshot "><img src="portafolio/img/docencia-semestre.webp" width="1280" height="800" loading="lazy" alt="Inicio del docente con las etapas del semestre" data-alt-en="Teacher home with the stages of the term"></figure></div>
+<div class="split"><div class="copytxt"><h3><span class="es">Gestión y calidad</span><span class="en">Management and quality</span></h3><p><span class="es">Jefatura del Centro de Cómputo y auditoría ISO 9001.</span><span class="en">Head of the Computing Center and ISO 9001 auditing.</span></p></div><figure class="pshot "><img src="portafolio/img/complementarias-15-semaforo-de-avance.webp" width="1440" height="900" loading="lazy" alt="Semáforo de avance de actividades complementarias, con datos de ejemplo" data-alt-en="Progress traffic light for complementary activities, sample data"></figure></div>
+</section>
+<section class="band paper2"><div class="paperwork"><div><h2><span class="es">Artículo en preparación</span><span class="en">Paper in preparation</span></h2>
+<p><span class="es">Sobre el diseño de JB Framework, un framework REST en PHP. El material para reproducir las demostraciones es público en el repositorio de pruebas. DOI en trámite.</span><span class="en">On the design of JB Framework, a PHP REST framework. The material to reproduce the demonstrations is public in the test repository. DOI in progress.</span></p>
+<p><a class="btn sec" href="https://github.com/jbflores24" target="_blank" rel="noopener"><span class="es">Ir a mi GitHub</span><span class="en">Go to my GitHub</span></a> <a class="lnk" href="https://github.com/jbflores24/jb-framework" target="_blank" rel="noopener"><span class="es">Ver jb-framework</span><span class="en">See jb-framework</span></a></p></div><pre class="snip" aria-label="Ejemplo de código" data-label-en="Code example"><code>$router-&gt;get('/api/grupos', [GrupoController::class, 'index'], [
+    AuthMiddleware::class,
+    PermissionMiddleware::require('grupos.read'),
+]);</code></pre></div></section>
+<section class="contact" id="contacto">
+<p class="big"><span class="es">Busco colaboración remota, por proyecto o a tiempo parcial, compatible con mi docencia. Cuéntame qué necesitas.</span><span class="en">I'm looking for remote work, project-based or part-time, alongside my teaching. Tell me what you need.</span></p>
+<img src="assets/yo/retrato.webp" width="360" height="360" loading="lazy" alt="">
+<div class="ways"><h2><span class="es">¿Hablamos?</span><span class="en">Shall we talk?</span></h2><a href="mailto:braulio.fm@salinacruz.tecnm.mx">braulio.fm@salinacruz.tecnm.mx</a><button type="button" class="copy" data-copy="braulio.fm@salinacruz.tecnm.mx"><span class="es">Copiar correo</span><span class="en">Copy email</span></button><a href="https://github.com/jbflores24" target="_blank" rel="noopener">GitHub</a></div>
+</section>
 </main>
-<section class="contact" id="contacto"><div class="wrap">
-<h2><span class="es">¿Hablamos?</span><span class="en">Shall we talk?</span></h2>
-<p><span class="es">Cuéntame qué necesitas o qué quieres construir. Respondo por correo.</span><span class="en">Tell me what you need or want to build. I reply by email.</span></p>
-<div class="mailrow">
-<a class="btn pri" href="mailto:braulio.fm@salinacruz.tecnm.mx">✉ <span class="es">Escribir un correo</span><span class="en">Send an email</span></a>
-<code>braulio.fm@salinacruz.tecnm.mx</code>
-<button class="btn sec" id="copymail" data-mail="braulio.fm@salinacruz.tecnm.mx"><span class="es">Copiar</span><span class="en">Copy</span></button>
-</div></div></section>
-</div>
-<footer class="foot"><div class="wrap">
-<span>© 2026 José Braulio Flores Martínez</span>
-<span><a href="https://jbflores24.github.io/portafolio/" rel="noopener"><span class="es">Portafolio de proyectos</span><span class="en">Project portfolio</span></a> · <a href="https://github.com/jbflores24" rel="noopener">GitHub</a></span>
-</div></footer>
+<footer class="foot"><p class="name" aria-hidden="true"><span>José Braulio</span> <span>Flores Martínez</span></p><p>© 2026 José Braulio Flores Martínez</p></footer>
 <script src="main.js"></script>
 </body></html>
